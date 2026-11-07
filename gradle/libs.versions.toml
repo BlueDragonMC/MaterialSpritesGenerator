@@ -1,0 +1,19 @@
+[versions]
+# Versions of the platforms used by the runtime modules.
+paper = "26.3.build.147-beta"
+minestom = "26_3-SNAPSHOT"
+gson = "2.14.0"
+jetbrains-annotations = "26.0.2"
+junit = "5.11.4"
+junit-platform = "1.11.4"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+minestom = { module = "net.minestom:minestom", version.ref = "minestom" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit-platform" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version = "9.6.1" }

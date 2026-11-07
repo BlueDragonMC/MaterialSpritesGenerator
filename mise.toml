@@ -6,22 +6,22 @@ MINECRAFT_VERSION = "26.3"
 
 [tools]
 java = "25"
-maven = "3.9"
+gradle = "9.9.0"
 jq = "latest"
 
 [tasks.atlases]
 description = "Download the Minecraft client jar and regenerate the atlas sprite lists and material names"
 run = """
-mvn -q -f "{{config_root}}/atlas-generator/pom.xml" package
-java -jar "{{config_root}}/atlas-generator/target/atlas-generator.jar" "$MINECRAFT_VERSION" "{{config_root}}"
+gradle -q -p "{{config_root}}" :material-sprites-atlas-generator:shadowJar
+java -jar "{{config_root}}/atlas-generator/build/libs/atlas-generator.jar" "$MINECRAFT_VERSION" "{{config_root}}"
 """
 
 [tasks.mappings]
 description = "Run the generator CLI to write the material sprite data"
 depends = ["atlases"]
 run = """
-mvn -q -f "{{config_root}}/generator/pom.xml" package
-java -jar "{{config_root}}/generator/target/MaterialSpritesGenerator.jar" "{{config_root}}/data/src/main/resources/material-sprites.json"
+gradle -q -p "{{config_root}}" :material-sprites-generator:shadowJar
+java -jar "{{config_root}}/generator/build/libs/MaterialSpritesGenerator.jar" "{{config_root}}/data/src/main/resources/material-sprites.json"
 """
 
 [tasks.generate]
@@ -31,7 +31,7 @@ depends = ["mappings"]
 [tasks.test]
 description = "Run the module tests"
 depends = ["generate"]
-run = 'mvn -q -f "{{config_root}}/pom.xml" test'
+run = 'gradle -q -p "{{config_root}}" test'
 
 [tasks.check]
 description = "Generate the data and run the module tests"
@@ -40,7 +40,7 @@ depends = ["test"]
 [tasks.build]
 description = "Generate the data and build every module"
 depends = ["test"]
-run = 'mvn -q -f "{{config_root}}/pom.xml" package'
+run = 'gradle -q -p "{{config_root}}" build'
 
 [tasks.publish]
 description = "Generate the data, run the tests and publish every module to the BlueDragon Maven repository"
@@ -48,5 +48,5 @@ depends = ["test"]
 run = """
 VERSION="$(date +%Y-%m-%d)-$(git rev-parse --short=7 HEAD)"
 echo "Publishing version $VERSION"
-mvn -q -f "{{config_root}}/pom.xml" -Drevision="$VERSION" deploy
+gradle -q -p "{{config_root}}" -Pversion="$VERSION" publish
 """

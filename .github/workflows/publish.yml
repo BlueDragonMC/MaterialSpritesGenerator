@@ -15,22 +15,8 @@ jobs:
         uses: jdx/mise-action@v4
         with:
           version: "2026.9.18"
-      - name: Configure repository credentials
+      - name: Generate, test, and publish
         env:
           REPOSILITE_USERNAME: ${{ secrets.REPOSILITE_USERNAME }}
           REPOSILITE_TOKEN: ${{ secrets.REPOSILITE_TOKEN }}
-        run: |
-          mkdir -p ~/.m2
-          cat > ~/.m2/settings.xml <<EOF
-          <settings>
-            <servers>
-              <server>
-                <id>reposilite</id>
-                <username>$REPOSILITE_USERNAME</username>
-                <password>$REPOSILITE_TOKEN</password>
-              </server>
-            </servers>
-          </settings>
-          EOF
-      - name: Generate, test, and publish
         run: mise run publish

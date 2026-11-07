@@ -4,7 +4,7 @@ Generate Minecraft sprite components for materials (items and blocks).
 
 ## Modules
 
-This is a multi-module Maven project.
+This is a multi-module Gradle project.
 All artifacts are published under the `com.bluedragonmc.materialsprites` group.
 
 | Module                             | Description                                                                                     |
@@ -38,6 +38,18 @@ Add the BlueDragon Maven repository and one of the platform libraries:
 	<artifactId>material-sprites-minestom</artifactId>
 	<version>2026-10-03-abcdef0</version> <!-- Use the latest version from the badge above -->
 </dependency>
+```
+
+Or, with Gradle:
+
+```kotlin
+repositories {
+	maven("https://reposilite.bluedragonmc.com/releases")
+}
+
+dependencies {
+	implementation("com.bluedragonmc.materialsprites:material-sprites-minestom:2026-10-03-abcdef0")
+}
 ```
 
 Artifacts are released with the version `<date>-<short commit hash>`; there are no snapshot releases.
@@ -81,7 +93,7 @@ mise run generate
 ```
 
 To update the Minecraft version, edit `MINECRAFT_VERSION` in `mise.toml` and the
-`paper.version` / `minestom.version` properties in the root `pom.xml`, e.g.:
+`paper` / `minestom` versions in `gradle/libs.versions.toml`, e.g.:
 
 ```toml
 # mise.toml
@@ -89,10 +101,11 @@ To update the Minecraft version, edit `MINECRAFT_VERSION` in `mise.toml` and the
 MINECRAFT_VERSION = "26.3"
 ```
 
-```xml
-<!-- pom.xml -->
-<paper.version>26.3.build.147-beta</paper.version>
-<minestom.version>26_3-SNAPSHOT</minestom.version>
+```toml
+# gradle/libs.versions.toml
+[versions]
+paper = "26.3.build.147-beta"
+minestom = "26_3-SNAPSHOT"
 ```
 
 Then, run `mise run generate` again.
@@ -105,8 +118,8 @@ Releases use the version `<date>-<short commit hash>` (for example `2026-10-03-a
 mise run publish
 ```
 
-This regenerates the generated files, then runs `mvn deploy` with a computed `-Drevision`, publishing to the BlueDragon [reposilite](https://reposilite.bluedragonmc.com/releases) repository.
-Credentials are read from the `reposilite` server entry in your Maven `settings.xml`.
+This regenerates the generated files, then runs `gradle publish` with a computed `-Pversion`, publishing to the BlueDragon [reposilite](https://reposilite.bluedragonmc.com/releases) repository.
+Credentials are read from the `REPOSILITE_USERNAME` and `REPOSILITE_TOKEN` environment variables (or the equivalent `reposiliteUsername` / `reposiliteToken` Gradle properties).
 
 In CI, [`.github/workflows/publish.yml`](.github/workflows/publish.yml) runs this automatically on every push to `master`.
 
