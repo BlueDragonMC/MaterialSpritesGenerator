@@ -2,8 +2,8 @@
 # Versions of the platforms used by the runtime modules.
 paper = "26.3.build.147-beta"
 minestom = "26_3-SNAPSHOT"
-gson = "2.14.0"
-jetbrains-annotations = "26.0.2"
+gson = "2.15.0"
+jetbrains-annotations = "26.1.0"
 junit = "5.11.4"
 junit-platform = "1.11.4"
 

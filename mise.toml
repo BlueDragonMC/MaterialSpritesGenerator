@@ -6,7 +6,7 @@ MINECRAFT_VERSION = "26.3"
 
 [tools]
 java = "25"
-gradle = "9.9.0"
+gradle = "9.8.2"
 jq = "latest"
 
 [tasks.atlases]
