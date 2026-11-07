@@ -3,7 +3,6 @@ import org.gradle.api.tasks.bundling.Jar
 
 plugins {
 	`java-library`
-	`maven-publish`
 	id("com.gradleup.shadow")
 }
 
@@ -22,16 +21,4 @@ tasks.named<ShadowJar>("shadowJar") {
 dependencies {
 	implementation(libs.gson)
 	compileOnly(libs.jetbrains.annotations)
-}
-
-publishing {
-	publications {
-		create<MavenPublication>("maven") {
-			from(components["shadow"])
-			pom {
-				name.set("Material Sprites Generator")
-				description.set("CLI that applies the mapping rules and emits the material sprite data")
-			}
-		}
-	}
 }

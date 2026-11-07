@@ -5,7 +5,7 @@ Generate Minecraft sprite components for materials (items and blocks).
 ## Modules
 
 This is a multi-module Gradle project.
-All artifacts are published under the `com.bluedragonmc.materialsprites` group.
+The `material-sprites-data`, `material-sprites-paper`, and `material-sprites-minestom` artifacts are published under the `com.bluedragonmc.materialsprites` group.
 
 | Module                             | Description                                                                                     |
 |------------------------------------|-------------------------------------------------------------------------------------------------|
@@ -15,7 +15,8 @@ All artifacts are published under the `com.bluedragonmc.materialsprites` group.
 | `material-sprites-paper`           | Paper runtime library: `Material` -> sprite `Component`                                         |
 | `material-sprites-minestom`        | Minestom runtime library: `Material` -> sprite `Component`                                      |
 
-The platform libraries are published so downstream projects do not need to copy generated code around.
+The libraries are published so downstream projects do not need to copy generated code around.
+The two CLI modules are built locally and are not published.
 
 ## Consuming the mappings
 
@@ -118,7 +119,7 @@ Releases use the version `<date>-<short commit hash>` (for example `2026-10-03-a
 mise run publish
 ```
 
-This regenerates the generated files, then runs `gradle publish` with a computed `-Pversion`, publishing to the BlueDragon [reposilite](https://reposilite.bluedragonmc.com/releases) repository.
+This regenerates the generated files, then runs `gradle publish` with a computed `-Pversion`, publishing the `data`, `paper`, and `minestom` modules to the BlueDragon [reposilite](https://reposilite.bluedragonmc.com/releases) repository.
 Credentials are read from the `REPOSILITE_USERNAME` and `REPOSILITE_TOKEN` environment variables (or the equivalent `reposiliteUsername` / `reposiliteToken` Gradle properties).
 
 In CI, [`.github/workflows/publish.yml`](.github/workflows/publish.yml) runs this automatically on every push to `master`.

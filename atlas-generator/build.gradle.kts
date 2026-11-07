@@ -3,7 +3,6 @@ import org.gradle.api.tasks.bundling.Jar
 
 plugins {
 	`java-library`
-	`maven-publish`
 	id("com.gradleup.shadow")
 }
 
@@ -21,16 +20,4 @@ tasks.named<ShadowJar>("shadowJar") {
 
 dependencies {
 	implementation(libs.gson)
-}
-
-publishing {
-	publications {
-		create<MavenPublication>("maven") {
-			from(components["shadow"])
-			pom {
-				name.set("Material Sprites Atlas Generator")
-				description.set("Populates the atlas sprite lists from a vanilla Minecraft client jar")
-			}
-		}
-	}
 }

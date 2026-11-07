@@ -17,7 +17,6 @@ allprojects {
 
 subprojects {
 	apply(plugin = "java-library")
-	apply(plugin = "maven-publish")
 
 	extensions.configure<JavaPluginExtension> {
 		toolchain {
@@ -34,22 +33,24 @@ subprojects {
 		useJUnitPlatform()
 	}
 
-	extensions.configure<PublishingExtension> {
-		repositories {
-			maven {
-				name = "reposilite"
-				url = uri("https://reposilite.bluedragonmc.com/releases")
+	pluginManager.withPlugin("maven-publish") {
+		extensions.configure<PublishingExtension> {
+			repositories {
+				maven {
+					name = "reposilite"
+					url = uri("https://reposilite.bluedragonmc.com/releases")
 
-				val username = providers.gradleProperty("reposiliteUsername")
-					.orElse(providers.environmentVariable("REPOSILITE_USERNAME"))
-					.orNull
-				val password = providers.gradleProperty("reposiliteToken")
-					.orElse(providers.environmentVariable("REPOSILITE_TOKEN"))
-					.orNull
-				if (username != null && password != null) {
-					credentials {
-						this.username = username
-						this.password = password
+					val username = providers.gradleProperty("reposiliteUsername")
+						.orElse(providers.environmentVariable("REPOSILITE_USERNAME"))
+						.orNull
+					val password = providers.gradleProperty("reposiliteToken")
+						.orElse(providers.environmentVariable("REPOSILITE_TOKEN"))
+						.orNull
+					if (username != null && password != null) {
+						credentials {
+							this.username = username
+							this.password = password
+						}
 					}
 				}
 			}

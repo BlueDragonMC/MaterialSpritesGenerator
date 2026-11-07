@@ -43,7 +43,7 @@ depends = ["test"]
 run = 'gradle -q -p "{{config_root}}" build'
 
 [tasks.publish]
-description = "Generate the data, run the tests and publish every module to the BlueDragon Maven repository"
+description = "Generate the data, run the tests and publish the library modules to the BlueDragon Maven repository"
 depends = ["test"]
 run = """
 VERSION="$(date +%Y-%m-%d)-$(git rev-parse --short=7 HEAD)"
