@@ -137,6 +137,7 @@ public final class MaterialSpritesGenerator {
 			rule().exact("wheat").prepend(BLOCK).append("_stage7").sprite(),
 			rule().exact("torchflower_crop").prepend(BLOCK).append("_stage1").sprite(),
 			rule().exact("frosted_ice").prepend(BLOCK).append("_3").sprite(),
+			rule().exact("brittle_ice").prepend(BLOCK).append("_0").sprite(),
 			rule().exact("trial_spawner").prepend(BLOCK).append("_side_inactive").sprite(),
 			rule().exact("vault").prepend(BLOCK).append("_front_off").sprite(),
 			rule().exact("test_block").prepend(BLOCK).append("_start").sprite(),

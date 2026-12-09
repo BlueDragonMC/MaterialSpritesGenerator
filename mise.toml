@@ -2,7 +2,7 @@
 lockfile = true
 
 [env]
-MINECRAFT_VERSION = "26.3"
+MINECRAFT_VERSION = "26.4"
 
 [tools]
 java = "25"
